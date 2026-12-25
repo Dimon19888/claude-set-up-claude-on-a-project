@@ -21,9 +21,8 @@ These rules are not a complete barrier. A script that opens `.env` itself could 
 
 ## Verification
 
-TODO: run these checks, then replace this section with what you saw.
-
-- `claude --version`:
-- `/memory` in a fresh session lists the project CLAUDE.md:
-- `/permissions` shows the allow, ask and deny rules:
-- "How do I run the tests here?" was answered with `npm test`:
+- `claude --version` printed `2.1.358 (Claude Code)`.
+- `/memory` listed the project file: "Project instructions - Checked in at ./CLAUDE.md".
+- `/permissions` showed my allow, ask and deny rules after I restarted Claude Code from the project root.
+- "How do I run the tests here?" was answered with `npm test`.
+- When Claude tried to push this branch, the `git push` ask rule stopped it and asked me to confirm, even in auto mode. I did not test the deny rules by attempting a force-push.
