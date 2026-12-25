@@ -13,6 +13,8 @@ I left out a list of endpoints and dependencies, because Claude can read those f
 - **Deny** reading `.env`: without this, real secrets could end up in Claude's context and from there in code, logs or a commit.
 - **Deny** force-push: without this, one command could overwrite a teammate's commits on the remote. I used several patterns because the flag can come before or after the branch name, and can be written `-f`. They also block `--force-with-lease`.
 
+The command rules are listed for both Bash and PowerShell, because each tool is matched separately.
+
 Deny rules are checked first, then ask, then allow, so a force-push is blocked rather than just prompting.
 
 These rules are not a complete barrier. A script that opens `.env` itself could still read it, and an unusually written git command could get past the patterns. Secrets still need to stay out of git.
